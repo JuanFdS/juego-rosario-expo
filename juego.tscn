@@ -1,0 +1,159 @@
+[gd_scene load_steps=13 format=3 uid="uid://cshs4w8qqesad"]
+
+[ext_resource type="Texture2D" uid="uid://cwwiyppb0wqvo" path="res://icon.svg" id="1_g3dr0"]
+[ext_resource type="Script" uid="uid://cfqgjvjuqrlta" path="res://jugador.gd" id="1_gvuhb"]
+[ext_resource type="PackedScene" uid="uid://cbh56ahllpxa6" path="res://pincho.tscn" id="3_n74ki"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gvuhb"]
+size = Vector2(137, 119)
+
+[sub_resource type="Animation" id="Animation_ipdbw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("area attack:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_n74ki"]
+resource_name = "attack"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D2:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-1.2131402, 1.0302556]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("area attack:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ipdbw"]
+_data = {
+&"RESET": SubResource("Animation_ipdbw"),
+&"attack": SubResource("Animation_n74ki")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6v0qg"]
+size = Vector2(124, 267.9825)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n74ki"]
+size = Vector2(2225, 144)
+
+[sub_resource type="Gradient" id="Gradient_ipdbw"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xbmtn"]
+gradient = SubResource("Gradient_ipdbw")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ipdbw"]
+size = Vector2(80, 558)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Jugador" type="CharacterBody2D" parent="."]
+position = Vector2(523, 419)
+script = ExtResource("1_gvuhb")
+RAPIDEZ = 1000
+RAPIDEZ_DE_SALTO = 500
+
+[node name="Sprite2D" type="Sprite2D" parent="Jugador"]
+position = Vector2(-4, -7)
+texture = ExtResource("1_g3dr0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador"]
+position = Vector2(-16.5, -9.5)
+shape = SubResource("RectangleShape2D_gvuhb")
+
+[node name="Camera2D" type="Camera2D" parent="Jugador"]
+zoom = Vector2(0.5, 0.5)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Jugador"]
+position = Vector2(-5.999977, -3.9999905)
+scale = Vector2(1.828125, 0.265625)
+texture = ExtResource("1_g3dr0")
+offset = Vector2(60.17093, -22.588257)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Jugador"]
+libraries = {
+&"": SubResource("AnimationLibrary_ipdbw")
+}
+
+[node name="area attack" type="Area2D" parent="Jugador"]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Jugador/area attack"]
+position = Vector2(117.159485, -7.9910583)
+rotation = 0.0024170466
+shape = SubResource("RectangleShape2D_6v0qg")
+
+[node name="Label" type="Label" parent="Jugador"]
+offset_left = -151.0
+offset_top = -308.0
+offset_right = -33.0
+offset_bottom = -285.0
+text = "HOLA ROSARIO"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1102.5, 624)
+shape = SubResource("RectangleShape2D_n74ki")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D"]
+position = Vector2(1107.5, 681.1223)
+scale = Vector2(35.609375, 4.066323)
+texture = SubResource("GradientTexture2D_xbmtn")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(2198, 266)
+shape = SubResource("RectangleShape2D_ipdbw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2"]
+position = Vector2(5, 269)
+shape = SubResource("RectangleShape2D_ipdbw")
+
+[node name="pincho" parent="." instance=ExtResource("3_n74ki")]
+position = Vector2(1065, 451)
+
+[node name="pincho2" parent="." instance=ExtResource("3_n74ki")]
+position = Vector2(172, 475)
+
+[connection signal="area_entered" from="Jugador/area attack" to="Jugador" method="_on_area_attack_area_entered"]
